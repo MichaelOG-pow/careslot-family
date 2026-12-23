@@ -1,0 +1,141 @@
+{
+  "brand": "CareSlot Family",
+  "networks": [
+    {
+      "name": "careslot_family",
+      "front_man": "care_coordinator",
+      "hocon": "./careslot_family.network.json",
+      "description": "A caregiver hub that reads a care plan and coordinates a clinic visit, a pharmacy refill and a medical ride, sharing only the minimum fields each partner needs, after your consent.",
+      "tags": [
+        "agentic-web",
+        "caregiving",
+        "healthcare",
+        "minimum-disclosure"
+      ],
+      "sample_queries": [
+        "Plan my mom's cardiology follow-up, her refill and a ride for next week.",
+        "What is on Margaret's care plan?",
+        "Book the proposed plan."
+      ]
+    },
+    {
+      "name": "desert_heart_clinic",
+      "front_man": "clinic_scheduler",
+      "hocon": "./desert_heart_clinic.network.json",
+      "description": "Desert Heart Cardiology scheduling desk (Phoenix, AZ). Simulated partner agent.",
+      "tags": [
+        "partner",
+        "clinic"
+      ]
+    },
+    {
+      "name": "sonoran_care_pharmacy",
+      "front_man": "pharmacy_desk",
+      "hocon": "./sonoran_care_pharmacy.network.json",
+      "description": "Sonoran Care Pharmacy refill desk (Phoenix, AZ). Simulated partner agent.",
+      "tags": [
+        "partner",
+        "pharmacy"
+      ]
+    },
+    {
+      "name": "valleymed_ride",
+      "front_man": "transport_dispatcher",
+      "hocon": "./valleymed_ride.network.json",
+      "description": "ValleyMed Ride medical transport dispatcher (Phoenix, AZ). Simulated partner agent.",
+      "tags": [
+        "partner",
+        "transport"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Partner desks are published on this same site and called by their same-site network name, after the visitor agrees on a minimum-disclosure consent card."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "careslot_family",
+    "front_man": "care_coordinator",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#0f766e"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "careslot_family",
+        "front_man": "care_coordinator",
+        "aliases": [
+          "careslot_family"
+        ],
+        "url": "careslot_family"
+      },
+      {
+        "network": "desert_heart_clinic",
+        "front_man": "clinic_scheduler",
+        "aliases": [
+          "desert_heart_clinic"
+        ],
+        "url": "desert_heart_clinic"
+      },
+      {
+        "network": "sonoran_care_pharmacy",
+        "front_man": "pharmacy_desk",
+        "aliases": [
+          "sonoran_care_pharmacy"
+        ],
+        "url": "sonoran_care_pharmacy"
+      },
+      {
+        "network": "valleymed_ride",
+        "front_man": "transport_dispatcher",
+        "aliases": [
+          "valleymed_ride"
+        ],
+        "url": "valleymed_ride"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "lookup_care_plan",
+      "request_clinic_slot",
+      "request_pharmacy_refill",
+      "request_medical_transport",
+      "confirm_care_schedule"
+    ],
+    "effects": {
+      "lookup_care_plan": "read",
+      "request_clinic_slot": "write",
+      "request_pharmacy_refill": "write",
+      "request_medical_transport": "write",
+      "confirm_care_schedule": "irreversible"
+    }
+  }
+}

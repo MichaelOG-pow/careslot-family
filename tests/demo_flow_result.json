@@ -1,0 +1,41 @@
+{
+  "clinicShared": [
+    "patient_first_name",
+    "preferred_window",
+    "visit_type"
+  ],
+  "clinicKept": [
+    "patient_full_name_and_dob",
+    "ssn",
+    "insurance_member_id",
+    "medical_history",
+    "home_street_address",
+    "phone",
+    "medication_list"
+  ],
+  "pharmShared": [
+    "rx_code",
+    "pickup_window"
+  ],
+  "rideShared": [
+    "pickup_zip",
+    "destination_clinic",
+    "appointment_time",
+    "mobility_need"
+  ],
+  "receipt": "Receipt · CSF-941194Booked for Margaret Carter on 12/23/2026, 12:32:08 PM · simulated demo bookingDesert Heart Cardiology: DHC-31544D — Tuesday, Jan 5 · 10:30 AMSonoran Care Pharmacy: SCP-35BC62 — Monday, Jan 4 · after 2:00 PMConsent log: Desert Heart Cardiology → shared patient_first_name, preferred_window, visit_type · Sonoran Care Pharmacy → shared rx_code, pickup_window · ValleyMed Ride → declined",
+  "trace": [
+    "12:32:01demoDemo Mode: planning the care weekScripted coordinator, no model call.",
+    "12:32:02readlookup_care_planRead Margaret Carter's care plan from this site. Nothing left the browser.",
+    "12:32:03consentConsent card shown: Desert Heart CardiologyAsks to share only patient_first_name, preferred_window, visit_type.",
+    "12:32:04partnerDesert Heart Cardiology repliedSlot held for 30 minutes for Margaret (Cardiology follow-up). Shared: {\"patient_first_name\":\"Margaret\",\"preferred_window\":\"Next week, weekday mornings\",\"visit_type\":\"Cardiology follow-up\"}",
+    "12:32:04consentConsent card shown: Sonoran Care PharmacyAsks to share only rx_code, pickup_window.",
+    "12:32:05partnerSonoran Care Pharmacy repliedRefill RX-AZ-40912 will be ready for pickup. Shared: {\"rx_code\":\"RX-AZ-40912\",\"pickup_window\":\"Monday afternoon\"}",
+    "12:32:06consentConsent card shown: ValleyMed RideAsks to share only pickup_zip, destination_clinic, appointment_time, mobility_need.",
+    "12:32:06declinedVisitor declined: ValleyMed RideNothing was shared with this partner.",
+    "12:32:08confirmConfirmation gate shownBooking waits for the visitor's explicit confirmation.",
+    "12:32:08bookedCare plan bookedConfirmation CSF-941194"
+  ],
+  "errors": [],
+  "mobileOverflow": false
+}

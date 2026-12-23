@@ -1,0 +1,41 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "careslot_family",
+      "front_man": "care_coordinator",
+      "aliases": [
+        "careslot_family"
+      ],
+      "url": "careslot_family"
+    },
+    {
+      "network": "desert_heart_clinic",
+      "front_man": "clinic_scheduler",
+      "aliases": [
+        "desert_heart_clinic"
+      ],
+      "url": "desert_heart_clinic"
+    },
+    {
+      "network": "sonoran_care_pharmacy",
+      "front_man": "pharmacy_desk",
+      "aliases": [
+        "sonoran_care_pharmacy"
+      ],
+      "url": "sonoran_care_pharmacy"
+    },
+    {
+      "network": "valleymed_ride",
+      "front_man": "transport_dispatcher",
+      "aliases": [
+        "valleymed_ride"
+      ],
+      "url": "valleymed_ride"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

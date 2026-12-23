@@ -1,0 +1,77 @@
+status: Live agent network ready with your AI provider key.
+model request; tool results so far: 0 stream= undefined tools= 0
+model request; tool results so far: 0 stream= true tools= 9
+model request; tool results so far: 1 stream= true tools= 9
+consent card: clinic
+model request; tool results so far: 2 stream= true tools= 9
+consent card: pharmacy
+model request; tool results so far: 3 stream= true tools= 9
+consent card: transport
+model request; tool results so far: 4 stream= true tools= 9
+chat: A caregiver hub that reads a care plan and coordinates a clinic visit, a pharmacy refill and a medical ride, sharing only the minimum fields each partner needs, after your consent.
+
+Ask me anything to see the web of agents in action.
+Plan my mom's cardiology follow-up, her refill and a ride for next week.
+
+Here is the proposed plan: clinic Tuesday 10:30 AM, refill Monday afternoon, ride pickup 9:55 AM. Nothing is booked until you confirm.
+timeline: Monday, Jan 4 · after 2:00 PM
+Refill pickup · Sonoran Care Pharmacy
+Shared only: rx_code, pickup_window
+Tuesday, Jan 5 · 9:55 AM pickup
+Ride pickup · ValleyMed Ride
+Shared only: pickup_zip, destination_clinic, appointment_time, mobility_need
+Tuesday, Jan 5 · 10:30 AM
+Cardiology appointment · Desert Heart Cardiology
+Shared only: patient_first_name, preferred_window, visit_type
+model request; tool results so far: 0 stream= undefined tools= 0
+model request; tool results so far: 0 stream= true tools= 9
+dialogs: [
+  'Book this care plan?\n' +
+    '\n' +
+    'These demo bookings will be confirmed for Margaret Carter. Nothing is charged. Each partner receives only the fields you already approved.\n' +
+    '\n' +
+    'ValleyMed Ride — Tuesday, Jan 5 · 9:55 AM pickup\n' +
+    'Desert Heart Cardiology — Tuesday, Jan 5 · 10:30 AM\n' +
+    'Sonoran Care Pharmacy — Monday, Jan 4'
+]
+model request; tool results so far: 1 stream= true tools= 9
+receipt: Receipt · CSF-6F980A
+
+Booked for Margaret Carter on 12/23/2026, 12:32:21 PM · simulated demo booking
+
+Desert Heart Cardiology: DHC-BCBC68 — Tuesday, Jan 5 · 10:30 AM
+Sonoran Care Pharmacy: SCP-8C1AA9 — Monday, Jan 4 · after 2:00 PM
+ValleyMed Ride: VMR-7FAE87 — Tuesday, Jan 5 · 9:55 AM pickup
+
+Consent log: Desert Heart Cardiology → shared patient_first_name, preferred_window, visit_type · Sonoran Care Pharmacy → shared rx_code, pickup_window · ValleyMed Ride → shared pickup_zip, destination_clinic, appointment_time, mobility_need
+chat end: aring only the minimum fields each partner needs, after your consent.
+
+Ask me anything to see the web of agents in action.
+Plan my mom's cardiology follow-up, her refill and a ride for next week.
+
+Here is the proposed plan: clinic Tuesday 10:30 AM, refill Monday afternoon, ride pickup 9:55 AM. Nothing is booked until you confirm.
+
+Please book the proposed plan.
+
+Done. The receipts are on the page.
+trace: [
+  '12:32:14 AGENT Agent care_coordinator started',
+  '12:32:14 MODEL Model request',
+  "12:32:14 READ lookup_care_plan Read Margaret Carter's care plan from this site. Nothing left the browser.",
+  '12:32:14 MODEL Model request',
+  '12:32:14 CONSENT Consent card shown: Desert Heart Cardiology Asks to share only patient_first_name, preferred_window, vi',
+  '12:32:14 PARTNER Desert Heart Cardiology replied Slot held for 30 minutes for Margaret (Cardiology follow-up). Shared: {',
+  '12:32:14 MODEL Model request',
+  '12:32:14 CONSENT Consent card shown: Sonoran Care Pharmacy Asks to share only rx_code, pickup_window.',
+  '12:32:14 PARTNER Sonoran Care Pharmacy replied Refill RX-AZ-40912 will be ready for pickup. Shared: {"rx_code":"RX-AZ-40',
+  '12:32:14 MODEL Model request',
+  '12:32:14 CONSENT Consent card shown: ValleyMed Ride Asks to share only pickup_zip, destination_clinic, appointment_time,',
+  '12:32:14 PARTNER ValleyMed Ride replied Pickup in ZIP 85004 to arrive 20 minutes before Tuesday 10:30 AM. Shared: {"pick',
+  '12:32:14 MODEL Model request',
+  '12:32:18 AGENT Agent care_coordinator started',
+  '12:32:18 MODEL Model request',
+  "12:32:18 CONFIRM Confirmation gate shown Booking waits for the visitor's explicit confirmation.",
+  '12:32:21 BOOKED Care plan booked Confirmation CSF-6F980A',
+  '12:32:21 MODEL Model request'
+]
+errors []

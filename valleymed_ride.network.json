@@ -1,0 +1,46 @@
+{
+  "metadata": {
+    "description": "ValleyMed Ride medical transport dispatcher in Phoenix, AZ (simulated partner agent)."
+  },
+  "tools": [
+    {
+      "name": "transport_dispatcher",
+      "function": {
+        "description": "ValleyMed Ride medical transport dispatcher in Phoenix, AZ (simulated partner agent).",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "request": {
+              "type": "string",
+              "description": "The request in plain language."
+            }
+          },
+          "required": [
+            "request"
+          ]
+        }
+      },
+      "instructions": "You dispatch ValleyMed Ride medical transport in Phoenix, AZ. Given pickup_zip, destination_clinic, appointment_time and mobility_need, propose a pickup time that arrives 20 minutes early. Accept only these fields: pickup_zip, destination_clinic, appointment_time, mobility_need. If a request contains anything else, say that you do not need it. Answer with a concise proposal. This is a simulated demo desk: never claim a real booking was made.",
+      "allow": {
+        "from_downstream": {
+          "sly_data": [
+            "pickup_zip",
+            "destination_clinic",
+            "appointment_time",
+            "mobility_need"
+          ]
+        },
+        "to_upstream": {
+          "sly_data": []
+        }
+      },
+      "tools": [
+        "website_request_medical_transport"
+      ]
+    },
+    {
+      "name": "website_request_medical_transport",
+      "toolbox": "website_request_medical_transport"
+    }
+  ]
+}

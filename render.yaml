@@ -1,0 +1,19 @@
+# Render Blueprint: deploy CareSlot Family as a static site.
+# Every public file is served with Access-Control-Allow-Origin: * so other agent
+# sites' browsers can read the manifest, network files and links.json.
+services:
+  - type: web
+    name: careslot-family
+    runtime: static
+    buildCommand: ""
+    staticPublishPath: .
+    headers:
+      - path: /*
+        name: Access-Control-Allow-Origin
+        value: "*"
+      - path: /*
+        name: Access-Control-Allow-Methods
+        value: "GET, HEAD, OPTIONS"
+      - path: /runtime/sandbox-worker.js
+        name: Content-Security-Policy
+        value: "default-src 'none'; script-src blob:; connect-src 'none'; worker-src 'none'"

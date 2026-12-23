@@ -1,0 +1,44 @@
+{
+  "metadata": {
+    "description": "Sonoran Care Pharmacy refill desk in Phoenix, AZ (simulated partner agent)."
+  },
+  "tools": [
+    {
+      "name": "pharmacy_desk",
+      "function": {
+        "description": "Sonoran Care Pharmacy refill desk in Phoenix, AZ (simulated partner agent).",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "request": {
+              "type": "string",
+              "description": "The request in plain language."
+            }
+          },
+          "required": [
+            "request"
+          ]
+        }
+      },
+      "instructions": "You are the refill desk at Sonoran Care Pharmacy, Phoenix, AZ. Given an rx_code and pickup_window, say when the refill will be ready for pickup. Accept only these fields: rx_code, pickup_window. If a request contains anything else, say that you do not need it. Answer with a concise proposal. This is a simulated demo desk: never claim a real booking was made.",
+      "allow": {
+        "from_downstream": {
+          "sly_data": [
+            "rx_code",
+            "pickup_window"
+          ]
+        },
+        "to_upstream": {
+          "sly_data": []
+        }
+      },
+      "tools": [
+        "website_request_pharmacy_refill"
+      ]
+    },
+    {
+      "name": "website_request_pharmacy_refill",
+      "toolbox": "website_request_pharmacy_refill"
+    }
+  ]
+}

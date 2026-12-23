@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "networks": {
+    "careslot_family": {},
+    "desert_heart_clinic": {},
+    "sonoran_care_pharmacy": {},
+    "valleymed_ride": {}
+  }
+}

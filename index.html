@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="CareSlot Family: a caregiver hub on the Open Agentic Web that coordinates a clinic visit, a pharmacy refill and a medical ride while sharing only the minimum each partner needs.">
+    <title>CareSlot Family · Care coordination with minimum disclosure</title>
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="agent-manifest" href="agent-manifest.json">
+    <link rel="stylesheet" href="styles.css">
+    <script type="module" src="app.js"></script>
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="./" aria-label="CareSlot Family home">
+        <img src="favicon.svg" alt="" width="36" height="36">
+        <span><strong>CareSlot</strong> Family</span>
+      </a>
+      <nav aria-label="Main">
+        <a href="#plan">Care plan</a>
+        <a href="#assistant">Assistant</a>
+        <a href="#timeline">Timeline</a>
+        <a href="#activity">Activity</a>
+        <a href="#privacy">Privacy</a>
+      </nav>
+      <div class="topbar-actions">
+        <span class="mode-pill" id="mode-pill" data-mode="demo">Interactive Demo Mode</span>
+        <button class="icon-btn" id="theme-toggle" type="button" aria-label="Switch color theme" title="Switch color theme">◐</button>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero-copy">
+          <p class="eyebrow">Open Agentic Web · runs in your browser</p>
+          <h1 id="hero-title">Coordinate Mom's care week without handing over her whole chart.</h1>
+          <p class="lede">CareSlot Family reads a care plan kept on this site, then asks three partner desks — a cardiology clinic, a pharmacy and a medical ride service — for a slot. Before each partner is contacted, you see <strong>exactly which fields leave</strong> and <strong>which stay private</strong>. Nothing is booked until you confirm.</p>
+          <div class="hero-cta">
+            <button class="btn btn-primary btn-lg" id="demo-run" type="button" data-demo="run">▶ Run the guided demo (no key needed)</button>
+            <a class="btn btn-ghost btn-lg" href="#assistant">Use my own AI key</a>
+          </div>
+          <ul class="hero-points">
+            <li><span>1</span> Read the care plan locally</li>
+            <li><span>2</span> Approve each partner's minimum fields</li>
+            <li><span>3</span> Review the combined timeline</li>
+            <li><span>4</span> Confirm once, get receipts</li>
+          </ul>
+        </div>
+        <aside class="hero-card" aria-label="Sample caregiver">
+          <div class="avatar" aria-hidden="true">EC</div>
+          <div>
+            <p class="small muted">Caregiver</p>
+            <p class="strong">Elena Carter</p>
+            <p class="small">Caring for her mother, Margaret Carter (78)</p>
+            <p class="small muted">Phoenix, AZ · ZIP 85004</p>
+          </div>
+          <p class="sample-note">Fictional US sample data for this demo.</p>
+        </aside>
+      </section>
+
+      <section id="plan" class="panel" aria-labelledby="plan-title">
+        <div class="panel-head">
+          <h2 id="plan-title">This week's care plan</h2>
+          <button class="btn btn-ghost" id="read-plan" type="button">Read care plan (lookup_care_plan)</button>
+        </div>
+        <div class="needs" id="needs"></div>
+      </section>
+
+      <div class="grid-2">
+        <section id="assistant" class="panel assistant" aria-labelledby="assistant-title">
+          <div class="panel-head">
+            <h2 id="assistant-title">Care coordinator assistant</h2>
+          </div>
+
+          <div id="demo-pane">
+            <h3 class="sub">Interactive Demo Mode · no key needed</h3>
+            <p class="small muted">Interactive Demo Mode runs the same five grounded actions and the same consent cards as the agent network, following a scripted plan — no API key, no model calls.</p>
+            <div class="chips" id="demo-chips">
+              <button class="chip" type="button" data-prompt="plan">Plan Mom's cardiology visit, refill and ride</button>
+              <button class="chip" type="button" data-prompt="read">What's on Margaret's care plan?</button>
+              <button class="chip" type="button" data-prompt="book">Book the proposed plan</button>
+            </div>
+            <div class="chat" id="demo-chat" role="log" aria-live="polite"></div>
+          </div>
+
+          <div id="byok-pane">
+            <h3 class="sub">Bring your own key · live agent network</h3>
+            <p class="small muted">Bring your own key: the Cognizant reference browser runtime runs the published <a href="careslot_family.network.json">careslot_family</a> agent network here. Your key is saved only in this browser and sent only to the AI provider you choose.</p>
+            <p id="assistant-status" role="status" class="small">Loading the agent runtime…</p>
+            <div id="agent-app">
+              <div data-ns-slot="header"></div>
+              <div class="assistant-tools">
+                <div data-ns-slot="agents"></div>
+                <details class="assistant-settings" open>
+                  <summary>⚙ AI model settings</summary>
+                  <div data-ns-slot="settings"></div>
+                </details>
+              </div>
+              <div data-ns-slot="chat"></div>
+            </div>
+          </div>
+        </section>
+
+        <section id="timeline" class="panel" aria-labelledby="timeline-title">
+          <div class="panel-head">
+            <h2 id="timeline-title">Combined schedule</h2>
+            <button class="btn btn-ghost small-btn" id="reset-plan" type="button">Reset plan</button>
+          </div>
+          <ol class="timeline" id="timeline-list"></ol>
+          <div class="partners" id="partner-cards"></div>
+          <div class="book-row">
+            <button class="btn btn-primary" id="book-plan" type="button" disabled>Confirm &amp; book this plan</button>
+            <p class="small muted" id="book-hint">Available once at least one partner has proposed a time.</p>
+          </div>
+          <div id="receipt" class="receipt" hidden></div>
+        </section>
+      </div>
+
+      <section id="activity" class="panel" aria-labelledby="activity-title">
+        <div class="panel-head">
+          <h2 id="activity-title">Agent activity trace</h2>
+          <button class="btn btn-ghost small-btn" id="export-trace" type="button">Download trace (JSON)</button>
+        </div>
+        <ol class="trace" id="trace-list" aria-live="polite"></ol>
+      </section>
+
+      <section id="privacy" class="panel" aria-labelledby="privacy-title">
+        <h2 id="privacy-title">Minimum disclosure, field by field</h2>
+        <div class="table-wrap">
+          <table class="matrix">
+            <thead><tr><th>Partner desk</th><th>Receives only</th><th>Never receives</th></tr></thead>
+            <tbody>
+              <tr><td>Desert Heart Cardiology<br><a href="desert_heart_clinic.network.json">desert_heart_clinic</a></td><td><code>patient_first_name</code>, <code>preferred_window</code>, <code>visit_type</code></td><td rowspan="3">SSN, insurance member ID, full medical history, medication list, date of birth, phone number, home street address</td></tr>
+              <tr><td>Sonoran Care Pharmacy<br><a href="sonoran_care_pharmacy.network.json">sonoran_care_pharmacy</a></td><td><code>rx_code</code>, <code>pickup_window</code></td></tr>
+              <tr><td>ValleyMed Ride<br><a href="valleymed_ride.network.json">valleymed_ride</a></td><td><code>pickup_zip</code>, <code>destination_clinic</code>, <code>appointment_time</code>, <code>mobility_need</code></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="small muted">Published agent files: <a href="agent-manifest.json">agent-manifest.json</a> · <a href="careslot_family.network.json">careslot_family.network.json</a> · <a href="links.json">links.json</a> · Community module: <a href="modules/minimum-disclosure-consent.js">minimum-disclosure-consent.js</a></p>
+      </section>
+    </main>
+    <footer>
+      <p>CareSlot Family · A demo for the Cognizant Open Agentic Web Challenge · All people, clinics and bookings are fictional and simulated · Apache-2.0</p>
+    </footer>
+  </body>
+</html>

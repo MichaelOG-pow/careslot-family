@@ -1,0 +1,45 @@
+{
+  "metadata": {
+    "description": "Desert Heart Cardiology scheduling desk in Phoenix, AZ (simulated partner agent)."
+  },
+  "tools": [
+    {
+      "name": "clinic_scheduler",
+      "function": {
+        "description": "Desert Heart Cardiology scheduling desk in Phoenix, AZ (simulated partner agent).",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "request": {
+              "type": "string",
+              "description": "The request in plain language."
+            }
+          },
+          "required": [
+            "request"
+          ]
+        }
+      },
+      "instructions": "You are the scheduling desk at Desert Heart Cardiology, 455 N 3rd St, Phoenix, AZ. Offer the next cardiology follow-up slot in the preferred window, for example Tuesday 10:30 AM. Accept only these fields: patient_first_name, preferred_window, visit_type. If a request contains anything else, say that you do not need it. Answer with a concise proposal. This is a simulated demo desk: never claim a real booking was made.",
+      "allow": {
+        "from_downstream": {
+          "sly_data": [
+            "patient_first_name",
+            "preferred_window",
+            "visit_type"
+          ]
+        },
+        "to_upstream": {
+          "sly_data": []
+        }
+      },
+      "tools": [
+        "website_request_clinic_slot"
+      ]
+    },
+    {
+      "name": "website_request_clinic_slot",
+      "toolbox": "website_request_clinic_slot"
+    }
+  ]
+}

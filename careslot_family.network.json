@@ -1,0 +1,188 @@
+{
+  "metadata": {
+    "description": "CareSlot Family: a caregiver hub that coordinates a clinic visit, a pharmacy refill and medical transport with minimum disclosure.",
+    "sample_queries": [
+      "Plan my mom's cardiology follow-up, her refill and a ride for next week.",
+      "What is on Margaret's care plan?",
+      "Book the proposed plan."
+    ]
+  },
+  "tools": [
+    {
+      "name": "care_coordinator",
+      "function": {
+        "description": "Front agent of CareSlot Family. Reads the caregiver's care plan and coordinates the clinic, pharmacy and transport partner desks.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "request": {
+              "type": "string",
+              "description": "The request in plain language."
+            }
+          },
+          "required": [
+            "request"
+          ]
+        }
+      },
+      "instructions": "\nYou are CareSlot Family, a calm assistant for family caregivers, running in the visitor's browser.\nThe sample care plan is for Margaret Carter (age 78), cared for by her daughter Elena in Phoenix, AZ, ZIP 85004.\nHow to work:\n1. Call website_lookup_care_plan first. It stays on this site.\n2. Ask the clinic desk for a slot with website_request_clinic_slot, sharing ONLY patient_first_name (Margaret), preferred_window and visit_type.\n3. Ask the pharmacy desk with website_request_pharmacy_refill, sharing ONLY rx_code and pickup_window.\n4. Ask the transport desk with website_request_medical_transport, sharing ONLY pickup_zip (85004), destination_clinic, appointment_time (use the clinic slot) and mobility_need.\nBefore each partner request the page shows a minimum-disclosure consent card listing exactly which fields leave and which stay private. Never put an SSN, insurance member ID, diagnosis, medication list, date of birth, phone number or street address in a partner request; the tools refuse extra fields.\nIf the visitor declines a consent card, do not retry it; continue with the other partners and say what was skipped.\n5. Summarize the proposed plan as a timeline: transport pickup, clinic appointment, pharmacy pickup.\n6. Book only when the visitor asks to book: call website_confirm_care_schedule. The page asks the visitor to confirm before anything is booked and returns confirmation IDs.\nNever claim something is booked unless website_confirm_care_schedule returned confirmation IDs. Keep answers short and kind.\n",
+      "allow": {
+        "to_downstream": {
+          "sly_data": false
+        },
+        "from_downstream": {
+          "sly_data": false
+        }
+      },
+      "tools": [
+        "care_plan_reader",
+        "clinic_liaison",
+        "pharmacy_liaison",
+        "transport_liaison",
+        "website_lookup_care_plan",
+        "website_request_clinic_slot",
+        "website_request_pharmacy_refill",
+        "website_request_medical_transport",
+        "website_confirm_care_schedule"
+      ]
+    },
+    {
+      "name": "care_plan_reader",
+      "function": {
+        "description": "Reads the local care plan stored on this site and explains what the parent needs this week.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "request": {
+              "type": "string",
+              "description": "The request in plain language."
+            }
+          },
+          "required": [
+            "request"
+          ]
+        }
+      },
+      "instructions": "You read the care plan kept locally on the CareSlot Family site. Call website_lookup_care_plan and report the upcoming appointments, refills due and mobility needs. This data never leaves the site.",
+      "tools": [
+        "website_lookup_care_plan"
+      ]
+    },
+    {
+      "name": "clinic_liaison",
+      "function": {
+        "description": "Prepares a minimum-disclosure slot request for the Desert Heart Cardiology partner desk.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "request": {
+              "type": "string",
+              "description": "The request in plain language."
+            }
+          },
+          "required": [
+            "request"
+          ]
+        }
+      },
+      "instructions": "You prepare clinic slot requests. Share only patient_first_name, preferred_window and visit_type. Call website_request_clinic_slot, which shows the visitor a consent card before the Desert Heart Cardiology desk is contacted, then return the offered slot.",
+      "allow": {
+        "to_downstream": {
+          "sly_data": [
+            "patient_first_name",
+            "preferred_window",
+            "visit_type"
+          ]
+        }
+      },
+      "tools": [
+        "website_request_clinic_slot",
+        "/desert_heart_clinic"
+      ]
+    },
+    {
+      "name": "pharmacy_liaison",
+      "function": {
+        "description": "Prepares a minimum-disclosure refill request for the Sonoran Care Pharmacy partner desk.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "request": {
+              "type": "string",
+              "description": "The request in plain language."
+            }
+          },
+          "required": [
+            "request"
+          ]
+        }
+      },
+      "instructions": "You prepare pharmacy refill requests. Share only rx_code and pickup_window. Call website_request_pharmacy_refill, which shows the visitor a consent card before the Sonoran Care Pharmacy desk is contacted, then return the pickup time.",
+      "allow": {
+        "to_downstream": {
+          "sly_data": [
+            "rx_code",
+            "pickup_window"
+          ]
+        }
+      },
+      "tools": [
+        "website_request_pharmacy_refill",
+        "/sonoran_care_pharmacy"
+      ]
+    },
+    {
+      "name": "transport_liaison",
+      "function": {
+        "description": "Prepares a minimum-disclosure ride request for the ValleyMed Ride partner desk.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "request": {
+              "type": "string",
+              "description": "The request in plain language."
+            }
+          },
+          "required": [
+            "request"
+          ]
+        }
+      },
+      "instructions": "You prepare medical transport requests. Share only pickup_zip, destination_clinic, appointment_time and mobility_need. Call website_request_medical_transport, which shows the visitor a consent card before the ValleyMed Ride desk is contacted, then return the pickup time.",
+      "allow": {
+        "to_downstream": {
+          "sly_data": [
+            "pickup_zip",
+            "destination_clinic",
+            "appointment_time",
+            "mobility_need"
+          ]
+        }
+      },
+      "tools": [
+        "website_request_medical_transport",
+        "/valleymed_ride"
+      ]
+    },
+    {
+      "name": "website_lookup_care_plan",
+      "toolbox": "website_lookup_care_plan"
+    },
+    {
+      "name": "website_request_clinic_slot",
+      "toolbox": "website_request_clinic_slot"
+    },
+    {
+      "name": "website_request_pharmacy_refill",
+      "toolbox": "website_request_pharmacy_refill"
+    },
+    {
+      "name": "website_request_medical_transport",
+      "toolbox": "website_request_medical_transport"
+    },
+    {
+      "name": "website_confirm_care_schedule",
+      "toolbox": "website_confirm_care_schedule"
+    }
+  ]
+}
